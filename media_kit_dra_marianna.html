@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Kit — Dra. Marianna Pérez Vargas</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #1D4E5F;   /* deep teal — "IN VITRO" circle */
+    --teal:   #7BBCBE;   /* medium teal — "Congresos" */
+    --sage:   #A8CBCA;   /* light sage — "Baby on the..." */
+    --peach:  #F4C97A;   /* golden peach — "Colabs" */
+    --blush:  #F2A5A0;   /* soft coral/blush — "Frases" */
+    --sky:    #B8D9DC;   /* pale sky — "Getting ready" */
+    --cream:  #FAF8F5;
+    --warm:   #F0EBE3;
+    --ink:    #1D2B2E;
+    --muted:  #7A9EA3;
+    --white:  #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  body { cursor: none; }
+  #cursor { position: fixed; top:0; left:0; pointer-events:none; z-index:9999; }
+  #cursor .dot {
+    width: 7px; height: 7px; background: var(--navy);
+    border-radius: 50%; transform: translate(-50%,-50%);
+    transition: background 0.2s;
+  }
+  #cursor .ring {
+    position: absolute; top:0; left:0;
+    width: 32px; height: 32px;
+    border: 1.5px solid var(--teal);
+    border-radius: 50%; transform: translate(-50%,-50%);
+    transition: width 0.2s, height 0.2s, border-color 0.2s;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* soft organic blobs */
+  .blob {
+    position: absolute; border-radius: 50%;
+    pointer-events: none; opacity: 0.18;
+  }
+  .blob-1 { width: 480px; height: 480px; background: var(--teal);   top:-120px; right:280px; }
+  .blob-2 { width: 320px; height: 320px; background: var(--peach);  bottom:60px; right:60px; }
+  .blob-3 { width: 200px; height: 200px; background: var(--blush);  top:40px; left:40px; opacity:0.1; }
+
+  .hero-left {
+    display: flex; flex-direction: column;
+    justify-content: center; padding: 80px 64px;
+    position: relative; z-index: 2;
+    animation: slideLeft 0.9s cubic-bezier(0.16,1,0.3,1) 0.1s both;
+  }
+
+  @keyframes slideLeft  { from { opacity:0; transform:translateX(-32px); } to { opacity:1; transform:none; } }
+  @keyframes slideRight { from { opacity:0; transform:translateX(32px);  } to { opacity:1; transform:none; } }
+  @keyframes slideUp    { from { opacity:0; transform:translateY(24px);  } to { opacity:1; transform:none; } }
+
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--peach);
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow::before {
+    content:''; width:28px; height:1px; background: var(--peach);
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 5.5vw, 76px);
+    font-weight: 300; line-height: 1.0;
+    color: var(--white); margin-bottom: 8px;
+  }
+  .hero-name em { font-style: italic; color: var(--peach); }
+
+  .hero-specialty {
+    display: flex; align-items: center; gap: 8px;
+    margin: 18px 0 32px;
+  }
+  .specialty-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .hero-specialty span {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--sage);
+  }
+
+  .hero-bio {
+    font-size: 14px; line-height: 1.85; color: rgba(255,255,255,0.55);
+    max-width: 400px;
+    border-left: 2px solid var(--teal);
+    padding-left: 18px;
+  }
+
+  .hero-pills {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 36px;
+  }
+  .pill {
+    padding: 6px 14px; border-radius: 20px;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.06em;
+    border: 1px solid;
+  }
+  .pill-teal  { background: rgba(123,188,190,0.15); border-color: rgba(123,188,190,0.4); color: var(--sky); }
+  .pill-peach { background: rgba(244,201,122,0.15); border-color: rgba(244,201,122,0.4); color: var(--peach); }
+  .pill-blush { background: rgba(242,165,160,0.15); border-color: rgba(242,165,160,0.4); color: var(--blush); }
+
+  .hero-right {
+    position: relative; z-index: 2;
+    display: flex; align-items: flex-end; justify-content: center;
+    animation: slideRight 0.9s cubic-bezier(0.16,1,0.3,1) 0.3s both;
+  }
+
+  .hero-photo-frame {
+    width: 320px; height: 420px;
+    border-radius: 160px 160px 0 0;
+    background: linear-gradient(180deg, rgba(123,188,190,0.15) 0%, rgba(123,188,190,0.05) 100%);
+    border: 1.5px solid rgba(123,188,190,0.25);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px;
+  }
+  .hero-photo-frame svg { opacity: 0.35; }
+  .hero-photo-frame span {
+    font-size: 10px; color: var(--teal); opacity: 0.6;
+    letter-spacing: 0.18em; text-transform: uppercase;
+  }
+
+  .hero-tag {
+    position: absolute; top: 52px; right: -8px;
+    background: var(--peach); color: var(--navy);
+    font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 8px 18px 8px 14px;
+    border-radius: 20px 0 0 20px;
+  }
+
+  .hero-stats-row {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(29,78,95,0.85);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(123,188,190,0.15);
+    display: grid; grid-template-columns: repeat(3,1fr);
+    z-index: 3;
+  }
+  .hero-stat {
+    padding: 22px 28px;
+    border-right: 1px solid rgba(123,188,190,0.1);
+  }
+  .hero-stat:last-child { border-right: none; }
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 300; color: var(--white);
+    line-height: 1; display: block;
+  }
+  .hero-stat-lbl {
+    font-size: 9px; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--muted);
+    margin-top: 4px; display: block;
+  }
+
+  /* ─── CATEGORY BUBBLES ─── */
+  .bubbles-section {
+    background: var(--white);
+    padding: 64px 80px;
+    overflow: hidden;
+  }
+  .bubbles-section h3 {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 36px;
+  }
+  .bubbles-row {
+    display: flex; gap: 28px; align-items: flex-end;
+    overflow-x: auto; padding-bottom: 4px;
+  }
+  .bubbles-row::-webkit-scrollbar { display: none; }
+
+  .bubble-item {
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    flex-shrink: 0;
+  }
+  .bubble-circle {
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 1.5px solid transparent;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: default;
+  }
+  .bubble-circle:hover { transform: translateY(-6px) scale(1.04); }
+  .bubble-label {
+    font-size: 12px; font-weight: 400; color: var(--ink);
+    white-space: nowrap;
+  }
+
+  /* ─── PLATFORMS ─── */
+  .stats-section { background: var(--cream); }
+
+  .stats-top {
+    padding: 72px 80px 48px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    border-bottom: 1px solid var(--warm);
+  }
+  .stats-top h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 46px; font-weight: 300; line-height: 1.1; color: var(--ink);
+  }
+  .stats-top h2 em { font-style: italic; color: var(--navy); }
+
+  .period-pill {
+    background: var(--navy); color: var(--sky);
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; padding: 9px 20px; border-radius: 20px;
+  }
+
+  .platform-cards {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; border-bottom: 1px solid var(--warm);
+  }
+
+  .platform-card {
+    padding: 52px 80px;
+    border-right: 1px solid var(--warm);
+    transition: background 0.3s;
+  }
+  .platform-card:last-child { border-right: none; }
+  .platform-card:hover { background: var(--white); }
+
+  .pf-header {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 40px;
+  }
+  .pf-icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pf-icon.ig { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+  .pf-icon.tt { background: #010101; }
+  .pf-name { font-size: 13px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink); }
+
+  .pf-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+
+  .pf-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 46px; font-weight: 300; color: var(--navy); line-height: 1; display: block;
+  }
+  .pf-stat-lbl {
+    font-size: 9px; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--muted);
+    margin-top: 6px; display: block;
+  }
+  .pf-bar {
+    height: 2px; background: var(--warm); border-radius: 1px;
+    margin-top: 10px; overflow: hidden;
+  }
+  .pf-bar-fill {
+    height: 100%; border-radius: 1px;
+    transform: scaleX(0); transform-origin: left;
+    animation: grow 1.4s cubic-bezier(0.16,1,0.3,1) forwards;
+  }
+  @keyframes grow { to { transform: scaleX(1); } }
+
+  /* ─── SERVICES ─── */
+  .services-section {
+    background: var(--navy);
+    padding: 80px;
+    display: grid; grid-template-columns: 340px 1fr; gap: 80px;
+    align-items: start;
+  }
+
+  .services-intro h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; font-weight: 300; color: var(--white); line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .services-intro h2 em { font-style: italic; color: var(--peach); }
+  .services-intro p { font-size: 14px; line-height: 1.8; color: rgba(255,255,255,0.45); }
+
+  .services-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+  .service-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 24px 22px;
+    transition: background 0.25s, border-color 0.25s, transform 0.25s;
+    cursor: default;
+  }
+  .service-card:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(123,188,190,0.3);
+    transform: translateY(-3px);
+  }
+  .service-card-type {
+    font-size: 9px; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+  }
+  .service-card-name {
+    font-size: 15px; font-weight: 500; color: var(--white); margin-bottom: 14px;
+  }
+  .service-card-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px; font-weight: 300; color: var(--peach); line-height: 1;
+  }
+  .service-card-accent {
+    height: 2px; border-radius: 1px; margin-top: 14px;
+  }
+
+  /* ─── DEMOGRAPHICS ─── */
+  .demo-section {
+    background: var(--white);
+    padding: 80px;
+  }
+  .demo-top {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 56px;
+  }
+  .demo-top h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 46px; font-weight: 300; color: var(--ink); line-height: 1.1;
+  }
+  .demo-top h2 em { font-style: italic; color: var(--navy); }
+  .demo-top p { font-size: 13px; color: var(--muted); max-width: 200px; text-align: right; line-height: 1.6; }
+
+  .demo-cards {
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 16px;
+  }
+  .demo-card {
+    border-radius: 20px; padding: 32px 24px;
+    display: flex; flex-direction: column; align-items: center; gap: 0;
+    transition: transform 0.25s;
+    cursor: default;
+  }
+  .demo-card:hover { transform: translateY(-4px); }
+
+  .demo-ring { display: block; margin-bottom: 18px; }
+  .demo-city { font-size: 15px; font-weight: 600; color: var(--ink); text-align: center; }
+  .demo-state { font-size: 11px; color: var(--muted); text-align: center; margin-top: 4px; }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    background: var(--navy);
+    padding: 44px 80px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 300; color: var(--white);
+  }
+  .footer-brand small {
+    display: block; font-family: 'Outfit', sans-serif;
+    font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--peach); margin-top: 5px;
+  }
+  .footer-contacts { display: flex; gap: 44px; }
+  .fc { display: flex; flex-direction: column; gap: 4px; }
+  .fc-lbl { font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+  .fc-val { font-size: 13px; color: rgba(255,255,255,0.8); }
+
+  /* reveal */
+  .reveal { opacity:0; transform:translateY(28px); transition: opacity 0.75s ease, transform 0.75s ease; }
+  .reveal.visible { opacity:1; transform:none; }
+
+  @media (max-width:900px) {
+    .hero { grid-template-columns:1fr; }
+    .hero-right { display:none; }
+    .hero-left { padding:60px 28px; }
+    .hero-stats-row { grid-template-columns:repeat(3,1fr); }
+    .platform-cards { grid-template-columns:1fr; }
+    .platform-card { padding:40px 28px; }
+    .stats-top { padding:48px 28px 32px; flex-direction:column; gap:16px; align-items:flex-start; }
+    .services-section { grid-template-columns:1fr; padding:60px 28px; gap:40px; }
+    .services-grid { grid-template-columns:1fr; }
+    .demo-section { padding:60px 28px; }
+    .demo-cards { grid-template-columns:1fr 1fr; }
+    .footer { flex-direction:column; gap:32px; padding:40px 28px; align-items:flex-start; }
+    .footer-contacts { flex-direction:column; gap:20px; }
+    .bubbles-section { padding:48px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor"><div class="dot"></div><div class="ring"></div></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">Media Kit · 2025</div>
+    <h1 class="hero-name">Dra. Marianna<br><em>Pérez Vargas</em></h1>
+    <div class="hero-specialty">
+      <div class="specialty-dot" style="background:var(--teal)"></div>
+      <span>Ginecología</span>
+      <div class="specialty-dot" style="background:var(--peach)"></div>
+      <span>Obstetricia</span>
+      <div class="specialty-dot" style="background:var(--blush)"></div>
+      <span>Fertilidad</span>
+    </div>
+    <p class="hero-bio">
+      Especialista con más de 13 años de experiencia. Formada en el Hospital de la Mujer y en Biología de la Reproducción Humana en el IECH, avalado por la UNAM. Miembro de ASRM y ESHRE.
+    </p>
+    <div class="hero-pills">
+      <span class="pill pill-teal">ASRM</span>
+      <span class="pill pill-teal">ESHRE</span>
+      <span class="pill pill-peach">UNAM · IECH</span>
+      <span class="pill pill-blush">13+ años exp.</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-tag">Especialista en Fertilidad</div>
+    <div class="hero-photo-frame">
+      <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+        <circle cx="30" cy="22" r="13" stroke="#7BBCBE" stroke-width="1.5"/>
+        <path d="M6 54c0-13.255 10.745-24 24-24s24 10.745 24 24" stroke="#7BBCBE" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span>foto de perfil</span>
+    </div>
+  </div>
+
+  <div class="hero-stats-row">
+    <div class="hero-stat">
+      <span class="hero-stat-num">13<sup style="font-size:16px">+</sup></span>
+      <span class="hero-stat-lbl">Años de experiencia</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">98.6K</span>
+      <span class="hero-stat-lbl">Seguidores TikTok</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">1.1M</span>
+      <span class="hero-stat-lbl">Vistas totales</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="stats-top reveal">
+    <h2>Estadísticas de<br><em>Redes Sociales</em></h2>
+    <div class="period-pill">Últimos 90 días</div>
+  </div>
+  <div class="platform-cards">
+    <div class="platform-card reveal">
+      <div class="pf-header">
+        <div class="pf-icon ig">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </div>
+        <span class="pf-name">Instagram</span>
+      </div>
+      <div class="pf-stats">
+        <div>
+          <span class="pf-stat-num">7,130</span>
+          <span class="pf-stat-lbl">Seguidores</span>
+          <div class="pf-bar"><div class="pf-bar-fill" style="width:7%;background:var(--blush);animation-delay:0.2s"></div></div>
+        </div>
+        <div>
+          <span class="pf-stat-num">188K</span>
+          <span class="pf-stat-lbl">Vistas</span>
+          <div class="pf-bar"><div class="pf-bar-fill" style="width:17%;background:var(--teal);animation-delay:0.35s"></div></div>
+        </div>
+        <div>
+          <span class="pf-stat-num">22.6K</span>
+          <span class="pf-stat-lbl">Alcance</span>
+          <div class="pf-bar"><div class="pf-bar-fill" style="width:22%;background:var(--peach);animation-delay:0.5s"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="platform-card reveal" style="transition-delay:0.15s">
+      <div class="pf-header">
+        <div class="pf-icon tt">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.3 6.3 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.75a8.16 8.16 0 0 0 4.77 1.52V6.82a4.85 4.85 0 0 1-1-.13z"/></svg>
+        </div>
+        <span class="pf-name">TikTok</span>
+      </div>
+      <div class="pf-stats">
+        <div>
+          <span class="pf-stat-num">98.6K</span>
+          <span class="pf-stat-lbl">Seguidores</span>
+          <div class="pf-bar"><div class="pf-bar-fill" style="width:85%;background:var(--blush);animation-delay:0.3s"></div></div>
+        </div>
+        <div>
+          <span class="pf-stat-num">1.1M</span>
+          <span class="pf-stat-lbl">Vistas</span>
+          <div class="pf-bar"><div class="pf-bar-fill" style="width:100%;background:var(--teal);animation-delay:0.45s"></div></div>
+        </div>
+        <div>
+          <span class="pf-stat-num">893K</span>
+          <span class="pf-stat-lbl">Alcance</span>
+          <div class="pf-bar"><div class="pf-bar-fill" style="width:80%;background:var(--peach);animation-delay:0.6s"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section">
+  <div class="services-intro reveal">
+    <h2>Servicios<br><em>& Costos</em></h2>
+    <p>Colaboraciones para marcas alineadas con salud femenina, bienestar y fertilidad.<br><br>Precios en MXN.</p>
+  </div>
+  <div class="services-grid reveal" style="transition-delay:0.2s">
+    <div class="service-card">
+      <div class="service-card-type">Instagram</div>
+      <div class="service-card-name">Story</div>
+      <div class="service-card-price">$1,500</div>
+      <div class="service-card-accent" style="background:var(--blush)"></div>
+    </div>
+    <div class="service-card">
+      <div class="service-card-type">Instagram · Pack</div>
+      <div class="service-card-name">Stories (3)</div>
+      <div class="service-card-price">$3,500</div>
+      <div class="service-card-accent" style="background:var(--blush)"></div>
+    </div>
+    <div class="service-card">
+      <div class="service-card-type">Instagram</div>
+      <div class="service-card-name">Reel IG</div>
+      <div class="service-card-price">$4,000</div>
+      <div class="service-card-accent" style="background:var(--teal)"></div>
+    </div>
+    <div class="service-card">
+      <div class="service-card-type">TikTok</div>
+      <div class="service-card-name">Video TikTok</div>
+      <div class="service-card-price">$6,000</div>
+      <div class="service-card-accent" style="background:var(--teal)"></div>
+    </div>
+    <div class="service-card" style="border-color:rgba(244,201,122,0.25);">
+      <div class="service-card-type">Combo</div>
+      <div class="service-card-name">Reel + TikTok</div>
+      <div class="service-card-price" style="color:var(--peach)">$8,000</div>
+      <div class="service-card-accent" style="background:var(--peach)"></div>
+    </div>
+    <div class="service-card">
+      <div class="service-card-type">Instagram · Feed</div>
+      <div class="service-card-name">Post</div>
+      <div class="service-card-price">$2,000</div>
+      <div class="service-card-accent" style="background:var(--sage)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMOGRAPHICS -->
+<section class="demo-section">
+  <div class="demo-top reveal">
+    <h2>Audiencia<br><em>Demográfica</em></h2>
+    <p>Distribución geográfica de seguidores combinada</p>
+  </div>
+  <div class="demo-cards">
+
+    <div class="demo-card reveal" style="background:#EAF4F5;transition-delay:0s">
+      <svg class="demo-ring" width="88" height="88" viewBox="0 0 88 88">
+        <circle cx="44" cy="44" r="34" fill="none" stroke="#C8E4E5" stroke-width="6"/>
+        <circle cx="44" cy="44" r="34" fill="none" stroke="#1D4E5F" stroke-width="6"
+          stroke-dasharray="92 214" stroke-linecap="round"
+          style="transform-origin:44px 44px;transform:rotate(-90deg)"/>
+        <text x="44" y="50" text-anchor="middle" font-family="Cormorant Garamond,serif"
+          font-size="20" font-weight="300" fill="#1D4E5F">43%</text>
+      </svg>
+      <span class="demo-city">CDMX</span>
+      <span class="demo-state">Ciudad de México</span>
+    </div>
+
+    <div class="demo-card reveal" style="background:#FEF6E8;transition-delay:0.1s">
+      <svg class="demo-ring" width="88" height="88" viewBox="0 0 88 88">
+        <circle cx="44" cy="44" r="34" fill="none" stroke="#F9E4BC" stroke-width="6"/>
+        <circle cx="44" cy="44" r="34" fill="none" stroke="#C9963A" stroke-width="6"
+          stroke-dasharray="66 214" stroke-linecap="round"
+          style="transform-origin:44px 44px;transform:rotate(-90deg)"/>
+        <text x="44" y="50" text-anchor="middle" font-family="Cormorant Garamond,serif"
+          font-size="20" font-weight="300" fill="#8A5E1A">31%</text>
+      </svg>
+      <span class="demo-city">Monterrey</span>
+      <span class="demo-state">Nuevo León</span>
+    </div>
+
+    <div class="demo-card reveal" style="background:#EAF5F4;transition-delay:0.2s">
+      <svg class="demo-ring" width="88" height="88" viewBox="0 0 88 88">
+        <circle cx="44" cy="44" r="34" fill="none" stroke="#C5E2E1" stroke-width="6"/>
+        <circle cx="44" cy="44" r="34" fill="none" stroke="#3A8A8E" stroke-width="6"
+          stroke-dasharray="34 214" stroke-linecap="round"
+          style="transform-origin:44px 44px;transform:rotate(-90deg)"/>
+        <text x="44" y="50" text-anchor="middle" font-family="Cormorant Garamond,serif"
+          font-size="20" font-weight="300" fill="#2A6A6E">16%</text>
+      </svg>
+      <span class="demo-city">Guadalajara</span>
+      <span class="demo-state">Jalisco</span>
+    </div>
+
+    <div class="demo-card reveal" style="background:#FDF0EF;transition-delay:0.3s">
+      <svg class="demo-ring" width="88" height="88" viewBox="0 0 88 88">
+        <circle cx="44" cy="44" r="34" fill="none" stroke="#F8D5D3" stroke-width="6"/>
+        <circle cx="44" cy="44" r="34" fill="none" stroke="#D4635D" stroke-width="6"
+          stroke-dasharray="21 214" stroke-linecap="round"
+          style="transform-origin:44px 44px;transform:rotate(-90deg)"/>
+        <text x="44" y="50" text-anchor="middle" font-family="Cormorant Garamond,serif"
+          font-size="20" font-weight="300" fill="#A03D38">10%</text>
+      </svg>
+      <span class="demo-city">Baja California</span>
+      <span class="demo-state">B.C.</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">
+    Dra. Marianna Pérez Vargas
+    <small>Ginecología · Fertilidad</small>
+  </div>
+  <div class="footer-contacts">
+    <div class="fc">
+      <span class="fc-lbl">Agente</span>
+      <span class="fc-val">Lic. Orlando Montalvo</span>
+    </div>
+    <div class="fc">
+      <span class="fc-lbl">Email</span>
+      <span class="fc-val">orlando@optimumdigital.pro</span>
+    </div>
+    <div class="fc">
+      <span class="fc-lbl">Teléfono</span>
+      <span class="fc-val">+52 811 620 8353</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Cursor
+  const dot = document.querySelector('#cursor .dot');
+  const ring = document.querySelector('#cursor .ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+  (function loop() {
+    rx += (mx-rx)*0.13; ry += (my-ry)*0.13;
+    dot.style.transform  = `translate(${mx}px,${my}px) translate(-50%,-50%)`;
+    ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+    requestAnimationFrame(loop);
+  })();
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
